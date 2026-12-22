@@ -1,4 +1,4 @@
-# Sales demos built with AI
+# AI sales tools I built for tech sales deals
 
 - **Cloud Deal Planner** (`deal-planner.html`)
 - **Closed-Lost Deal Reviver** (`deal-reviver.html`)
