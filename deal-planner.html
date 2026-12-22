@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-qCv0+rXPXg2k43Dc7NcilnCGxNWeclYv0Th/P+ap9xQ='; script-src 'sha256-jHrWZObe3f5ODr6PyOehudIhUZI8BHLNVT6GPp88bpc='; base-uri 'none'; form-action 'none'"><title>Cloud Deal Planner</title>
+<style>:root{--bg:#0b0b0c;--panel:#141416;--line:#2b2b30;--ink:#f3f1ee;--dim:#a9a6a2;--red:#ff4338;--deep:#c8201a}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,42px);font-weight:750}
+h2{font-size:20px}
+p{margin:0}
+.top{padding:32px clamp(16px,4vw,48px) 22px;border-bottom:3px solid var(--deep)}
+.top p{color:var(--dim);max-width:68ch;margin-top:8px}
+.note{font-size:14px;color:var(--dim)}
+footer{padding:22px clamp(16px,4vw,48px) 40px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+main{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
+form{padding:24px clamp(16px,2.2vw,28px) 32px clamp(16px,4vw,48px);display:grid;gap:14px;border-right:1px solid var(--line);align-self:stretch;align-content:start;grid-template-columns:minmax(0,1fr)}
+main{grid-template-columns:minmax(300px,370px) minmax(0,1fr)}
+label{display:grid;gap:5px;font-size:14px;color:var(--dim)}
+input,select{width:100%;min-width:0;background:var(--panel);border:1px solid #47474e;border-radius:6px;padding:9px 11px;color:var(--ink);font-size:16px}
+form h2{margin-top:8px}
+form h2:first-child{margin-top:0}
+#out{padding:24px clamp(16px,4vw,48px) 40px clamp(16px,3vw,40px);min-width:0}
+#out h2{margin:30px 0 12px}
+.head{font-size:27px;overflow-wrap:anywhere}
+.facts{color:var(--dim);margin-top:6px}
+.case{background:var(--deep);border-radius:10px;padding:20px 22px;margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;color:#fff}
+.case b{display:block;font-size:clamp(22px,2.6vw,32px);letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
+.case span{font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:14px}
+td.r,th.r{text-align:right;padding-right:0;white-space:nowrap}
+tr.sum td{font-weight:700;border-bottom:0}
+ol{margin:0;padding-left:22px}li{padding:4px 0 4px 4px}li::marker{color:var(--red);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.obj{padding:9px 0;border-bottom:1px solid var(--line)}.obj p+p{color:var(--dim)}
+.date{white-space:nowrap;color:#ff7a70}
+.msg{border:1px solid var(--red);border-radius:6px;padding:12px 14px}
+button{background:none;border:1px solid #6a6a72;border-radius:6px;padding:9px 14px;cursor:pointer}button:hover{border-color:var(--red)}
+@media(max-width:1050px){.two{grid-template-columns:1fr}}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}form{border-right:0;border-bottom:1px solid var(--line);padding-inline:16px}#out{padding-inline:16px}.case{grid-template-columns:1fr;gap:12px}td,th{padding-right:8px}}
+@media print{:root{--bg:#fff;--panel:#fff;--ink:#111;--dim:#444;--line:#ccc}html{color-scheme:light}form,button{display:none}main{display:block}.date{color:#a01812}.case{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* light theme */
+html{color-scheme:light}
+.top{color:#fff;border:0;padding-top:26px}.top h1{margin-top:14px}.top p{color:#fff;font-size:17px}
+.top .tag{display:inline-block;margin:0;background:#fff;color:#1d2b3a;font-size:14.5px;border-radius:999px;padding:5px 14px 5px 5px;max-width:none}
+.tag b{display:inline-block;color:#fff;border-radius:999px;padding:2px 11px;margin-right:6px}
+input,select,.bar button{background:#fff;color:var(--ink)}
+:root{--bg:#f4f2ee;--panel:#fff;--line:#e3dfd8;--ink:#1f1f1f;--dim:#5c5c5c;--red:#0a66c2;--deep:#0a66c2}
+.top{background:#0a66c2}.tag b{background:#0a66c2}
+main{gap:20px;padding:20px clamp(16px,4vw,48px) 28px}
+form,#out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+form{align-self:start}
+input,select{border-color:#8c8c8c}
+.case{background:#e7f1fb;color:#1f1f1f}.case b{color:#004182}
+.date{color:#0a66c2;font-weight:600}
+button{color:#0a66c2;border:1.5px solid #0a66c2;border-radius:999px;font-weight:600;padding:9px 18px}
+footer{border:0}
+@media(max-width:820px){main{padding:14px;gap:14px}form,#out{padding:18px 16px}}
+@media print{.top{print-color-adjust:exact;-webkit-print-color-adjust:exact}#out{border:0;padding:0}}
+@media(max-width:480px){.top .tag{font-size:12.5px;padding-right:11px}.tag b{padding:2px 8px;margin-right:4px}}
+</style></head><body>
+<header class="top"><p class="tag"><b>Sample</b> Dummy data for testing. Not the full tool.</p><h1>Cloud Deal Planner</h1><p>Describe the company. Get the questions to ask, the people to involve, a simple business case and dated next steps.</p></header>
+<main><form id="f" autocomplete="off">
+<h2>The company</h2>
+<label>Company name<input name="company" maxlength="80"></label>
+<label>Industry<select name="industry"></select></label>
+<label>Size<select name="size"></select></label>
+<label>Main problem<select name="problem"></select></label>
+<label>First call<input type="date" name="start"></label>
+<label>Customer's deadline<input type="date" name="deadline"></label>
+<h2>The numbers</h2>
+<label>What the problem costs each month ($)<input name="loss" inputmode="decimal"></label>
+<label>Share of that cost the project could remove (%)<input name="share" inputmode="decimal"></label>
+<label>What they spend on systems now, monthly ($)<input name="now" inputmode="decimal"></label>
+<label>What they'd spend after, monthly ($)<input name="run" inputmode="decimal"></label>
+<label>One-time project cost ($)<input name="once" inputmode="decimal"></label>
+</form><section id="out" aria-live="polite"></section></main>
+<footer>Fernhollow Freight and its numbers are dummy data. Every result is an estimate based only on the numbers typed in. I built this tool with AI. The tool itself follows fixed rules, runs in your browser and sends nothing anywhere.</footer>
+<script>var PROBLEMS={
+ outages:{label:'Too many outages',
+  q:['When systems last went down, what happened in the first hour?','Which teams stop working, and what does that cost you?','How do you know a backup will restore? When was it last tested?','If nothing changes, what does next year look like?'],
+  o:[['"We\'ve always managed."','What did the last outage cost in hours and missed orders?'],['"Cloud goes down too."','It can. Let\'s compare how long recovery takes today with what you\'d want it to take.']]},
+ cost:{label:'IT costs keep rising',
+  q:['Which part of the bill has grown most, and do you know why?','What are you paying for that nobody uses?','Who sees the cost each month, and who can change it?','What would you do with the money if the bill came down?'],
+  o:[['"Cloud costs more."','Sometimes it does. Can we compare the full cost, including hardware, power and staff time?'],['"We can cut costs ourselves."','What have you tried so far, and what got in the way?']]},
+ hardware:{label:'Servers are reaching end of life',
+  q:['What date do the lease or support contracts end?','What happens if you do nothing before that date?','Which systems would be hardest to move, and why?','Have you priced a like-for-like replacement?'],
+  o:[['"We\'ll just buy new servers."','That may be right. What would you need to see to compare both options fairly?'],['"There isn\'t time to move."','Which systems must move before the deadline, and which can wait?']]},
+ security:{label:'Security or compliance pressure',
+  q:['What triggered this: an audit, an insurer, a customer or an incident?','Which findings are still open, and who owns them?','Who can reach your most sensitive data today?','What happens if the next review goes badly?'],
+  o:[['"Our data is safer here."','What makes it feel safer? Let\'s list the controls you have and the ones you\'d need.'],['"Compliance won\'t allow it."','Which rule is the concern? Could we bring that person in early?']]},
+ speed:{label:'New projects take too long',
+  q:['Pick one recent project. Where did it wait the longest?','How long does it take to get a new server or test system?','What has the business asked for that you had to turn down?','What would change if that wait was cut in half?'],
+  o:[['"The team is too busy."','What is taking most of their week? Could a small first step remove some of it?'],['"We tried this before."','What went wrong, and what would have to be different this time?']]}
+};
+var INDUSTRIES={
+ logistics:['Logistics','Which shipments or customers feel it first when a system is slow?','Head of Operations'],
+ health:['Healthcare','Which systems touch patient information, and who signs off on changes?','Privacy Officer'],
+ retail:['Retail','Which weeks of the year can you not afford any downtime?','Head of Stores and Online'],
+ finance:['Financial services','Which regulator or auditor needs to be comfortable with this?','Risk and Compliance Lead'],
+ manufacturing:['Manufacturing','What does an hour of stopped production cost?','Plant Manager'],
+ other:['Other','What makes your business different from others your size?','Head of Operations']
+};
+var SIZES={small:'Under 100 people',mid:'100 to 999 people',large:'1,000 people or more'};
+function num(v,max){var n=typeof v==='number'?v:parseFloat(String(v).replace(/[$,\s]/g,''));if(!isFinite(n)||n<0)return 0;return Math.min(n,max||1e9);}
+function money(n){return (n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString('en-CA');}
+function businessCase(i){
+ var loss=num(i.loss),share=num(i.share,100),now=num(i.now),run=num(i.run),once=num(i.once);
+ var avoided=loss*share/100,monthly=avoided+now-run;
+ return {loss:loss,share:share,now:now,run:run,once:once,avoided:avoided,monthly:monthly,wait:loss*12,
+  payback:monthly>0?Math.ceil(once/monthly*10)/10:null,three:monthly*36-once};
+}
+function parseDay(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return null;var d=new Date(Date.UTC(+m[1],m[2]-1,+m[3]));return isNaN(d)?null:d;}
+function showDay(d){return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+' '+d.getUTCDate()+', '+d.getUTCFullYear();}
+var STEPS=[[0,'First call','Agree on the problem and who else needs to be involved'],[.1,'Business case review','Check every number with the customer\'s finance lead'],[.22,'Technical check','List what moves, what stays and what could go wrong'],[.3,'Proposal','Scope, price and risks on one page'],[.4,'Agreement signed','Legal and buying steps finished'],[.5,'Work begins','Start with one low-risk system'],[.9,'Everything moved','Leave time to test before the deadline'],[1,'Customer deadline','Review results against the business case']];
+function timeline(start,end){
+ var a=parseDay(start),b=parseDay(end);if(!a||!b)return {error:'Add a start date and a deadline to see the steps.'};
+ var days=Math.round((b-a)/864e5);
+ if(days<60)return {error:'There are fewer than 60 days between these dates. Agree on a smaller first step or a later deadline.'};
+ return {days:days,steps:STEPS.map(function(s){var d=new Date(a.getTime()+Math.round(days*s[0])*864e5);
+  if(s[0]>0&&s[0]<1){while(d.getUTCDay()===0||d.getUTCDay()===6)d=new Date(d.getTime()+864e5);}
+  return {date:showDay(d),name:s[1],goal:s[2]};})};
+}
+function people(i){
+ var ind=INDUSTRIES[i.industry]||INDUSTRIES.other,p=[];
+ if(i.size==='small'){p.push(['Owner or CEO','Makes the final decision','Is this worth doing this year?'],['IT Manager','Runs it day to day','Will this make my week easier or harder?']);}
+ else{p.push(['CFO','Approves the money','When does this pay for itself?'],['IT Director','Owns the outcome','Can my team do this safely?']);}
+ p.push([ind[2],'Feels the problem','Will this disrupt my team?']);
+ if(i.problem==='security'||i.size==='large')p.push(['Security Lead','Can stop the deal','Who can reach our data?']);
+ if(i.size==='large')p.push(['Procurement','Runs the buying process','Were other options compared?']);
+ return p;
+}
+function plan(i){
+ var pr=PROBLEMS[i.problem]||PROBLEMS.outages,ind=INDUSTRIES[i.industry]||INDUSTRIES.other;
+ return {company:String(i.company||'').trim().slice(0,80)||'This company',problem:pr.label,industry:ind[0],size:SIZES[i.size]||SIZES.mid,
+  questions:pr.q.concat([ind[1]]),objections:pr.o.concat([['"It\'s not in the budget."','If the numbers held up, whose budget would it come from, and when does it open?']]),
+  people:people(i),bc:businessCase(i),time:timeline(i.start,i.deadline)};
+}
+var EXAMPLE={company:'Fernhollow Freight',industry:'logistics',size:'mid',problem:'hardware',start:'2027-01-11',deadline:'2027-06-30',loss:18000,share:50,now:22000,run:19000,once:96000};
+if(typeof module!=='undefined')module.exports={plan:plan,businessCase:businessCase,timeline:timeline,num:num,money:money,EXAMPLE:EXAMPLE,PROBLEMS:PROBLEMS,INDUSTRIES:INDUSTRIES,SIZES:SIZES};
+
+(function(){
+var f=document.getElementById('f'),out=document.getElementById('out');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;for(var i=3;i<arguments.length;i++)if(arguments[i])e.appendChild(arguments[i]);return e;}
+function opts(n,o){Object.keys(o).forEach(function(k){var v=o[k],e=el('option','',v.label||(Array.isArray(v)?v[0]:v));e.value=k;f.elements[n].appendChild(e);});}
+opts('industry',INDUSTRIES);opts('size',SIZES);opts('problem',PROBLEMS);
+Object.keys(EXAMPLE).forEach(function(k){f.elements[k].value=EXAMPLE[k];});
+function row(cells,tag,cls){var r=el('tr',cls||'');cells.forEach(function(c,i){r.appendChild(el(tag||'td',Array.isArray(c)?c[1]:'',Array.isArray(c)?c[0]:c));});return r;}
+function table(head,rows){var t=el('table');if(head){var h=el('thead');h.appendChild(row(head,'th'));t.appendChild(h);}var b=el('tbody');rows.forEach(function(r){b.appendChild(r);});t.appendChild(b);return t;}
+function draw(){
+ var i={};Object.keys(EXAMPLE).forEach(function(k){i[k]=f.elements[k].value;});
+ var p=plan(i),b=p.bc;out.textContent='';
+ var add=function(e){out.appendChild(e);return e;};
+ add(el('h2','head',p.company)).style.marginTop='0';
+ add(el('p','facts',p.industry+', '+p.size.charAt(0).toLowerCase()+p.size.slice(1)+'. Main problem: '+p.problem.charAt(0).toLowerCase()+p.problem.slice(1)+'.'));
+ var c=add(el('div','case num'));
+ [[money(b.wait),'cost of doing nothing for 12 months'],[b.payback===null?'No payback':b.payback+(b.payback===1?' month':' months'),b.payback===null?'on these numbers':'to earn back the project cost'],[money(b.three),'net result over 3 years']].forEach(function(x){c.appendChild(el('div','',null,el('b','',x[0]),el('span','',x[1])));});
+ var g=add(el('div','two')),L=g.appendChild(el('div')),R=g.appendChild(el('div'));
+ L.appendChild(el('h2','','Questions to ask'));var ol=L.appendChild(el('ol'));p.questions.forEach(function(q){ol.appendChild(el('li','',q));});
+ R.appendChild(el('h2','','Likely objections'));p.objections.forEach(function(o){R.appendChild(el('div','obj',null,el('p','',o[0]),el('p','',o[1])));});
+ add(el('h2','','People to involve'));add(table(['Who','Their part','What they\'ll want to know'],p.people.map(function(r){return row(r);})));
+ add(el('h2','','How the business case adds up'));
+ var n=table(['Each month',['Amount','r']],[row(['Problem cost removed ('+money(b.loss)+' × '+b.share+'%)',[money(b.avoided),'r num']]),row(['Current system spend, no longer paid',[money(b.now),'r num']]),row(['New system spend',[money(-b.run),'r num']]),row(['Monthly gain',[money(b.monthly),'r num']],'td','sum')]);add(n);
+ add(el('p','note','3 years = '+money(b.monthly)+' × 36 months, minus the '+money(b.once)+' project cost. This assumes the full gain starts in month one, so check the timing with the customer.'));
+ add(el('h2','','Next steps, planned back from the deadline'));
+ if(p.time.error)add(el('p','msg',p.time.error));else add(table(['Date','Step','Goal'],p.time.steps.map(function(s){return row([[s.date,'date num'],s.name,s.goal]);})));
+ var bt=add(el('button','','Print or save as PDF'));bt.type='button';bt.style.marginTop='24px';bt.onclick=function(){window.print();};
+}
+f.addEventListener('input',draw);f.addEventListener('submit',function(e){e.preventDefault();});draw();
+})();
+</script></body></html>

@@ -1,0 +1,31 @@
+Deal ID,Company (fictional),Industry,Amount,Close date,Closed lost reason,Contact,Contact role,Notes
+D-101,Halden Ridge Manufacturing,Manufacturing,210000,2026-08-20,Timeline,Priya,CFO,Servers are fine until the lease ends in June 2027. Priya wants to see proposals in February.
+D-102,Bramblewick Freight,Logistics,84000,2026-06-18,Timeline,Dana,IT Director,"Liked the plan. Can't start during the warehouse system rollout, which finishes in December. Asked me to check back in the new year."
+D-103,Corrigan Lake Schools,Education,64000,2026-02-26,Budget,Marcus,Technology Manager,Missed the funding window. Next applications are due in March 2027. Marcus offered to include this project.
+D-104,Oakmere Foods,Food production,98000,2025-12-09,Competitor,Elena,Operations Director,"Chose another provider on a one-year contract that ends in January 2027. In September, Elena said their support had been slow."
+D-105,Pippin & Vale Insurance,Insurance,75000,2026-04-02,Timeline,Grace,VP Technology,An audit took over the whole team. It wraps up in November. Grace asked for a call afterwards.
+D-106,Quillstone Dental Group,Healthcare,46000,2026-05-07,Price,Noor,Office Director,"Said it was too expensive, then explained the budget was frozen until January. Would prefer a smaller first phase."
+D-107,Slatefield Builders,Construction,39000,2026-09-03,Timeline,Tom,Owner,Busy season. Tom said to call in January when the job sites slow down.
+D-109,Tarnbrook Credit Co-op,Financial services,132000,2026-03-12,No decision,Aisha,IT Manager,"Our main contact, the VP, left mid-deal. Aisha says a new VP starts in the fall and has moved a company to the cloud before."
+D-108,Vantry Health Clinics,Healthcare,118000,2026-07-14,No decision,Samuel,CFO,The board paused all spending until the merger closed. Expected to close in December.
+D-110,Merrow Bay Hotels,Hospitality,88000,2026-01-22,Price,Luc,IT Director,Price was fine in the end. The real blocker was one old booking app that couldn't move. They're replacing it in 2027.
+D-111,Copperline Transit,Transportation,145000,2026-09-17,Timeline,Renee,Procurement Lead,"Must go through a public tender, expected in summer 2027."
+D-112,Linden Arch Architects,Architecture,33000,2026-03-30,Timeline,Joel,Managing Partner,Moving offices in spring 2027. Wants to look at IT after the move.
+D-113,Silverbirch Media,Media,71000,2026-02-10,No decision,Hana,Operations Manager,Two directors disagreed. One has since retired.
+D-114,Dunmore Packaging,Manufacturing,57000,2026-08-05,Budget,Victor,CFO,Sales were down. Will look again if orders recover. No date given.
+D-115,Juniper Hollow Retail,Retail,52000,2026-05-28,Timeline,Mei,Head of Stores,Opening two stores first. Said maybe late 2027.
+D-116,Thornbury Auto Parts,Automotive,48000,2026-06-11,Budget,Carl,Finance Manager,Paused after cyber insurance costs went up. The policy renews in May 2027.
+D-117,Foxmoor Veterinary,Healthcare,28000,2026-07-08,Price,Isla,Practice Manager,Wanted half the price. Open to a smaller package if one is ever offered.
+D-118,Kestrel Point Energy,Energy,260000,2026-04-16,Competitor,Omar,IT Director,Signed for two years with another provider. Ends in April 2028.
+D-119,Ashgrove Legal,Legal,41000,2026-06-30,No decision,Beth,Office Manager,Went quiet after the second meeting. Notes don't say why.
+D-120,Wexcombe Labs,Research,93000,2025-11-19,Competitor,Ivan,Lab Director,Picked another provider on features. Contract length not recorded.
+D-127,Cindervale Mining,Mining,310000,2026-05-14,Competitor,Ruth,VP Operations,Signed a five-year agreement with another provider in 2026.
+D-128,Stonewick Security,Security services,82000,2026-02-18,Competitor,Andre,CTO,Built it in house and is happy with it.
+D-124,Ironvale Tools,Manufacturing,67000,2026-06-23,No decision,Derek,Finance Director,Dispute over an old invoice. Legal says don't contact them until it's settled.
+D-123,Pemberlyn Cosmetics,Consumer goods,54000,2026-04-28,Budget,Sofia,COO,Said our team pushed too hard and they won't work with us.
+D-126,Larkspur Travel,Travel,44000,2026-08-12,Timeline,Yusuf,IT Manager,Bought by a larger company that runs all IT centrally.
+D-122,Eastmarch Furniture,Retail,36000,2026-03-05,No response,Lena,Marketing Manager,Unsubscribed from our emails on March 3.
+D-130,Duskfield Arena,Events,29000,2026-09-22,Timeline,Kofi,Facilities Manager,Needs equipment we don't sell.
+D-121,Greywater Plumbing Supply,Wholesale,22000,2026-05-19,Timeline,Pat,Owner,Asked us not to contact them again.
+D-125,Harrowgate Print,Printing,18000,2026-07-30,Timeline,Colin,Owner,The business closed in August.
+D-129,Nettlebrook Farms,Agriculture,15000,2026-06-04,Price,Willa,Owner,Five staff with one laptop each. No real need for this.
