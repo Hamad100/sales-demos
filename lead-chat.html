@@ -1,47 +1,75 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-+1OqxvIywGMSBe3S1v3sOlhwa/lngYLY6YbDr8AvEHY='; script-src 'sha256-RKJEQZ5qy6kkT1eNYJyfZYj7mtW72ZPt1V6ysxKqPME='; base-uri 'none'; form-action 'none'"><title>Lead Intake Chat</title>
-<meta property="og:title" content="Lead Intake Chat"><meta property="og:description" content="A simple chat that asks a website visitor four quick questions, then shows sales who to call first."><meta property="og:type" content="website"><meta property="og:url" content="https://hamad100.github.io/sales-demos/lead-chat.html"><meta property="og:image" content="https://hamad100.github.io/sales-demos/lead-chat-cover.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ufO+6TWVyTj6zcqTqyRAXfRrtV6ImUfPPe/IqXmpGeQ='; script-src 'sha256-97f+z5YsB5NGTUSYcvcvpr1kXeaDZexAoZ+HOQY3Y84='; base-uri 'none'; form-action 'none'"><title>Lead Intake Chat</title>
+<meta property="og:title" content="Lead Intake Chat"><meta property="og:description" content="A website chat that asks four quick questions while the sales view fills in live beside it."><meta property="og:type" content="website"><meta property="og:url" content="https://hamad100.github.io/sales-demos/lead-chat.html"><meta property="og:image" content="https://hamad100.github.io/sales-demos/lead-chat-cover.png">
 <style>*{box-sizing:border-box}[hidden]{display:none!important}
 :root{--ink:#1d2523;--dim:#5f6b68;--line:#dfe4e2;--green:#0b7a63}
-html,body{height:100%}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 -apple-system,"Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;height:100dvh}
-button,input{font:inherit;color:inherit}p{margin:0}
+body{margin:0;background:#f1f5f3;color:var(--ink);font:16px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif}
+button,input{font:inherit;color:inherit}p,h1,h2{margin:0}
 :focus-visible{outline:2px solid var(--green);outline-offset:2px}
-header{display:flex;align-items:center;gap:12px;padding:12px 18px;font-size:14.5px;color:var(--dim)}
-header button{margin-left:auto;background:none;border:0;color:var(--green);font-weight:600;cursor:pointer;min-height:40px;padding:0 8px;border-radius:8px}
+.top{background:#1f5f4f;color:#fff;padding:26px clamp(16px,4vw,48px) 24px}
+.top h1{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.015em;margin-top:14px;font-weight:750}
+.top p{max-width:62ch;margin-top:8px;font-size:17px}
+.top .tag{display:inline-block;margin:0;background:#fff;color:var(--ink);font-size:14.5px;border-radius:999px;padding:5px 14px 5px 5px}
+.tag b{display:inline-block;background:#1f5f4f;color:#fff;border-radius:999px;padding:2px 11px;margin-right:6px}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;padding:20px clamp(16px,4vw,48px) 28px;max-width:1320px;margin:0 auto}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 20px;border-bottom:1px solid var(--line)}
+.bar h2{font-size:17px}.bar small{display:block;font-size:14px;font-weight:400;color:var(--dim)}
+.bar button{margin-left:auto;background:none;border:0;color:var(--green);font-weight:600;cursor:pointer;min-height:44px;padding:0 8px;border-radius:8px}
 .hide{visibility:hidden}
-#view{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.col{max-width:700px;margin:0 auto;padding:0 18px;width:100%}
-#home{min-height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center;padding-block:20px}
-h1{font-size:clamp(30px,5.4vw,42px);line-height:1.15;letter-spacing:-.02em;margin:0 0 30px;font-weight:650;text-wrap:balance}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-align:left;cursor:pointer;min-height:58px}
-.grid button:hover,.chips button:hover{background:#f1f5f3;border-color:#b9c5c1}
-#log{padding-block:24px 10px;display:flex;flex-direction:column;gap:20px}
-.me{align-self:flex-end;background:#eef2f0;border-radius:20px;padding:10px 18px;max-width:80%;overflow-wrap:anywhere}
-.bot{overflow-wrap:anywhere;animation:in .25s ease-out}
+#chat{height:540px}
+#log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px;display:flex;flex-direction:column;gap:14px}
+.me{align-self:flex-end;background:var(--green);color:#fff;border-radius:18px 18px 4px 18px;padding:9px 16px;max-width:80%;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:#eef2f0;border-radius:18px 18px 18px 4px;padding:9px 16px;max-width:85%;overflow-wrap:anywhere;animation:in .25s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(5px)}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;animation:in .25s ease-out}
-.chips button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;min-height:44px}
+.chips button{background:#fff;border:1.5px solid var(--green);color:var(--green);font-weight:600;border-radius:999px;padding:8px 16px;cursor:pointer;min-height:44px}
+.chips button:hover{background:#e6f2ee}
 .dots{display:flex;gap:5px;height:27px;align-items:center}.dots i{width:7px;height:7px;border-radius:9px;background:#9aa6a2;animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,60%,100%{opacity:.35}30%{opacity:1}}
-.lead{border:1px solid var(--line);border-radius:16px;padding:20px 22px;animation:in .3s ease-out}
-.lead h2{font-size:14.5px;font-weight:500;color:var(--dim);margin:0 0 6px}
-.lead .tier{font-size:26px;font-weight:650;letter-spacing:-.015em;line-height:1.2}.hot{color:#c43e14}.warm{color:#8a5a00}.early{color:#2c5a93}
-.lead dl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px 12px;margin:14px 0 0}.lead dt{color:var(--dim)}.lead dd{margin:0;overflow-wrap:anywhere}
-form{display:flex;gap:8px;border:1px solid #c3cdca;border-radius:26px;padding:6px 6px 6px 20px;background:#fff;box-shadow:0 2px 10px #1d25230d}
-form:focus-within{border-color:var(--green)}
-form input{flex:1;min-width:0;border:0;background:none;outline:none;min-height:42px}
-form button{width:42px;height:42px;border-radius:50%;border:0;background:var(--green);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
-form button:disabled{background:#d5dcda;cursor:default}
-.fine{font-size:13.5px;color:var(--dim);text-align:center;padding:10px 0 14px}
-@media(max-width:520px){.grid{grid-template-columns:1fr}h1{margin-bottom:22px}.grid button{padding:13px 16px;min-height:50px}.fine{font-size:12.5px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+form{display:flex;gap:8px;border:1px solid #8d9a96;border-radius:26px;padding:5px 5px 5px 18px;margin:0 16px 16px}
+form:focus-within{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+form input{flex:1;min-width:0;border:0;background:none;outline:none;min-height:42px}form input:focus-visible{outline:none}
+form button{width:44px;height:44px;border-radius:50%;border:0;background:var(--green);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+form button:disabled{background:#d5dcda;color:#5f6b68;cursor:default}
+.in{padding:20px;display:flex;flex-direction:column;gap:20px;flex:1}
+.tier{font-size:32px;font-weight:750;letter-spacing:-.02em;line-height:1.15}.hot{color:#c43e14}.warm{color:#8a5a00}.early{color:#2c5a93}.wait{color:var(--dim)}
+.act{font-size:17px;margin-top:4px}
+.sc{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.pips{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.pips i{height:12px;border-radius:4px;background:#e3e9e6;transition:background .3s}
+.pips i.on{background:#1f5f4f}.pips.hot i.on{background:#c43e14}.pips.warm i.on{background:#c08a1c}.pips.early i.on{background:#2c5a93}
+dl{display:grid;grid-template-columns:84px minmax(0,1fr) auto;margin:0;border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}dt{color:var(--dim)}dd{overflow-wrap:anywhere;font-weight:600}dd.no{color:var(--dim);font-weight:400}dd.pt{text-align:right;color:var(--dim);font-weight:400;padding-left:10px}
+.how{margin-top:auto;font-size:15px;color:var(--dim)}
+footer{padding:0 clamp(16px,4vw,48px) 40px;color:var(--dim);font-size:15px;max-width:1320px;margin:0 auto}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:14px;gap:14px}#chat{height:460px}.top h1{margin-top:12px}}
+@media(max-width:480px){.top .tag{font-size:12.5px;padding-right:11px}.tag b{padding:2px 8px;margin-right:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* shared bar */
+.nav{display:flex;align-items:center;gap:8px 18px;padding:12px clamp(16px,4vw,48px);background:#0b0b0c;color:#f3f1ee;font-size:15px}
+.nav a{color:#f3f1ee;text-decoration:none;font-weight:600;white-space:nowrap;padding:8px 0}
+.nav a:hover{text-decoration:underline}
+.nav span{color:#a9a6a2;margin-left:auto}
+.nav a.li{background:#c8201a;border-radius:8px;padding:8px 16px}.nav a.li:hover{background:#a81a15;text-decoration:none}
+.next{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 16px}
+.next a{color:var(--ink);font-weight:600;font-size:16px}
+@media(max-width:620px){.nav span{display:none}.nav a.li{margin-left:auto}}
+@media print{.nav,.next{display:none}}
 </style></head><body>
-<header><span>Lead intake chat (sample)</span><button id="again" type="button" class="hide">New chat</button></header>
-<div id="view"><div class="col" id="home"><h1>How can we help?</h1><div class="grid" id="cards"></div></div><div class="col" id="log" role="log" aria-live="polite" hidden></div></div>
-<div class="col"><form id="f" autocomplete="off"><input id="t" aria-label="Your message" placeholder="Type a message" maxlength="300"><button id="go" aria-label="Send" disabled><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5"/></svg></button></form>
-<p class="fine">Dummy demo with set questions, not live AI. Nothing you type is saved or sent.</p></div>
+<nav class="nav" aria-label="Site"><a href="./">&larr; All demos</a><span>Built by Hamad Ahmad</span><a class="li" href="https://www.linkedin.com/in/hamadahmad447/">Message me on LinkedIn</a></nav>
+<header class="top"><p class="tag"><b>Sample</b> Dummy data for testing. Not the full tool.</p><h1>Lead Intake Chat</h1><p>You play the website visitor. Watch what the salesperson sees as you answer.</p></header>
+<main>
+<section class="box" id="chat" aria-labelledby="c1"><div class="bar"><h2 id="c1">Website chat<small>What the visitor sees</small></h2><button id="again" type="button" class="hide">Start over</button></div>
+<div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Chat messages"></div>
+<form id="f" autocomplete="off"><input id="t" aria-label="Your message" placeholder="Type a message" maxlength="300"><button id="go" aria-label="Send" disabled><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5"/></svg></button></form></section>
+<section class="box" aria-labelledby="c2"><div class="bar"><h2 id="c2">Sales view<small>What the salesperson sees</small></h2></div>
+<div class="in"><div aria-live="polite"><p class="tier wait" id="tier">New visitor</p><p class="act" id="act">Answer the first question to start.</p></div>
+<div><p class="sc"><span>Lead score</span><span id="score">0 of 6</span></p><div class="pips" id="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<dl id="rows"></dl>
+<p class="how">Timing and budget earn up to 3 points each. 5 or more is hot, 2 to 4 is warm, under 2 is early.</p></div></section>
+</main>
+<footer><p class="next"><a href="deal-planner.html">Next demo: Cloud Deal Planner &rarr;</a><a href="./">All demos</a></p>This demo uses set questions and fixed scoring, not live AI. Nothing you type is saved or sent.</footer>
 <script>/* Four questions. Timing and budget score 0 to 3 each, so a lead is out of 6. */
 var FLOW=[
  {id:'need',field:'Needs',opts:[['I\'d like pricing'],['Show me a demo'],['I need some advice'],['I\'m comparing options']]},
@@ -71,21 +99,27 @@ if(typeof module!=='undefined')module.exports={FLOW:FLOW,clean:clean,match:match
 (function(){
 var $=function(i){return document.getElementById(i);},step=0,a={},busy=false,run=0,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;for(var i=3;i<arguments.length;i++)e.appendChild(arguments[i]);return e;}
-function put(e){$('log').appendChild(e);$('view').scrollTop=$('view').scrollHeight;return e;}
+function put(e){$('log').appendChild(e);$('log').scrollTop=$('log').scrollHeight;return e;}
 function clear(){var c=document.querySelector('.chips');if(c)c.remove();}
-function buttons(box){FLOW[step].opts.forEach(function(o,i){var b=el('button','',o[0]);b.type='button';b.onclick=function(){send(step===3?'jordan@example.com':o[0]);};box.appendChild(b);});return box;}
+function chips(){var box=el('div','chips');FLOW[step].opts.forEach(function(o){var b=el('button','',o[0]);b.type='button';b.onclick=function(){send(step===3?'jordan@example.com':o[0]);$('t').focus({preventScroll:true});};box.appendChild(b);});return box;}
 function reply(fn){var r=run,d=put(el('div','dots',null,el('i'),el('i'),el('i')));d.setAttribute('aria-hidden','true');busy=true;ready();setTimeout(function(){if(r!==run)return;d.remove();busy=false;fn();ready();},still?0:550);}
-function ask(text){reply(function(){put(el('p','bot',text));if(step<4)put(buttons(el('div','chips')));if(matchMedia('(hover:hover)').matches)$('t').focus({preventScroll:true});});}
-function finish(){reply(function(){put(el('p','bot','Thanks! Someone from the team will be in touch.'));
- var r=result(a),d=el('dl');FLOW.forEach(function(f){d.appendChild(el('dt','',f.field));d.appendChild(el('dd','',a[f.id].value));});d.appendChild(el('dt','','Next step'));d.appendChild(el('dd','',r.next));
- put(el('section','lead',null,el('h2','','What the sales team gets'),el('p','tier '+r.tier,r.name),d));$('t').placeholder='Chat finished';});}
-function send(v){v=clean(v);if(!v||busy||step>3)return;clear();$('home').hidden=true;$('home').style.display='none';$('log').hidden=false;$('again').className='';$('t').value='';
+function ask(text){reply(function(){put(el('p','bot',text));if(step<4)put(chips());});}
+function sales(){
+ var s=0,done=step>3,r=done?result(a):null,box=$('rows');box.textContent='';
+ FLOW.forEach(function(f){var v=a[f.id],scored=f.id==='when'||f.id==='budget',p=v&&scored?points(f.id,v.index):0;s+=p;
+  box.appendChild(el('dt','',f.field));box.appendChild(el('dd',v?'':'no',v?v.value:'Not yet known'));box.appendChild(el('dd','pt',v&&scored?'+'+p:''));});
+ $('score').textContent=s+' of 6';$('pips').className='pips'+(r?' '+r.tier:'');
+ [].forEach.call($('pips').children,function(i,n){i.className=n<s?'on':'';});
+ $('tier').className='tier '+(r?r.tier:'wait');$('tier').textContent=r?r.name:step?'Learning more':'New visitor';
+ $('act').textContent=r?r.next:step?'Question '+(step+1)+' of 4.':'Answer the first question to start.';
+}
+function send(v){v=clean(v);if(!v||busy||step>3)return;clear();$('again').className='';$('t').value='';
  var f=FLOW[step];put(el('p','me',v));
  if(f.id==='email'&&!emailOk(v))return ask('Hmm, that doesn\'t look like a full email. Could you try again?');
- a[f.id]={value:v,index:f.opts[0].length>1?match(f.id,v):-1};step++;
- if(step>3)finish();else ask(FLOW[step].ask);}
+ a[f.id]={value:v,index:f.opts[0].length>1?match(f.id,v):-1};step++;sales();
+ if(step>3)reply(function(){put(el('p','bot','Thanks! Someone from the team will be in touch.'));$('t').placeholder='Chat finished';});else ask(FLOW[step].ask);}
 function ready(){$('t').disabled=step>3;$('go').disabled=busy||step>3||!clean($('t').value);}
-function home(){run++;step=0;a={};busy=false;$('log').textContent='';$('log').hidden=true;$('home').hidden=false;$('home').style.display='';$('again').className='hide';$('t').value='';$('t').placeholder='Type a message';$('cards').textContent='';buttons($('cards'));ready();$('view').scrollTop=0;}
+function home(){run++;step=0;a={};busy=false;$('log').textContent='';$('again').className='hide';$('t').value='';$('t').placeholder='Type a message';put(el('p','bot','Hi! How can we help?'));put(chips());ready();sales();}
 $('f').onsubmit=function(e){e.preventDefault();send($('t').value);};$('t').oninput=ready;$('again').onclick=home;home();
 })();
 </script></body></html>

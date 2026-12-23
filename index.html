@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'sha256-kfylgvXVftHnheGwiZUXGGdnmDIFJa2HFP48bY7b71Y='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'sha256-yyPyIrdxG5rPFSmmC9Lx4sqSlcdi3jdws7iN/wBAZUw='; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI sales tools I built for tech sales deals | Hamad Ahmad</title>
 <meta name="description" content="AI sales tools for tech sales deals, built by Hamad Ahmad. 5+ years in tech sales.">
@@ -17,13 +17,16 @@ body{margin:0;background:#0b0b0c;color:#f3f1ee;font:17px/1.55 -apple-system,Blin
 main{max-width:1120px;margin:0 auto;padding:72px 24px 56px}
 h1{font-size:clamp(38px,6.4vw,68px);line-height:1.04;letter-spacing:-.03em;margin:0;text-wrap:balance}
 .lead{font-size:clamp(18px,2.1vw,21px);color:#c4c0bb;max-width:34em;margin:20px 0 0}
-.by{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:32px 0 52px;padding:20px 0 0;border-top:1px solid #2b2b30}
+.by{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:32px 0 24px;padding:20px 0 0;border-top:1px solid #2b2b30}
 .by p{margin:0;color:#a9a6a2}
 .by strong{display:block;color:#f3f1ee;font-size:19px}
 .by nav{margin-left:auto;display:flex;gap:10px}
 .by a{color:#f3f1ee;text-decoration:none;border:1px solid #47474e;border-radius:8px;padding:10px 18px;font-weight:600;font-size:16px}
 .by a.main{background:#c8201a;border-color:#c8201a}
 .by a:hover{border-color:#f3f1ee}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:0 0 52px;padding:0;list-style:none}
+.res li{border-left:3px solid #c8201a;padding:2px 0 2px 16px;color:#c4c0bb}
+.res b{display:block;font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;color:#f3f1ee}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;list-style:none;margin:0;padding:0}
 .card{display:flex;flex-direction:column;height:100%;background:#141416;border:1px solid #2b2b30;border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .15s}
 .card:hover{border-color:#ff4338}
@@ -41,19 +44,20 @@ h2{font-size:22px;letter-spacing:-.01em;line-height:1.25;margin:0 0 6px}
 .cta a:hover{background:#a81a15}
 .go{margin-top:auto;font-weight:600;color:#ff7a70}
 footer{margin-top:44px;color:#a9a6a2;font-size:15px;max-width:46em}
-@media(max-width:720px){main{padding:44px 18px 40px}.grid{grid-template-columns:1fr;gap:20px}.by{margin:26px 0 34px}.by nav{margin-left:0;width:100%}.by nav a{flex:1 0 auto;text-align:center}.cta{padding:24px 20px}.cta a{width:100%;text-align:center}}
+@media(max-width:720px){main{padding:44px 18px 40px}.grid{grid-template-columns:1fr;gap:20px}.by{margin:26px 0 22px}.res{grid-template-columns:1fr;gap:16px;margin-bottom:34px}.by nav{margin-left:0;width:100%}.by nav a{flex:1 0 auto;text-align:center}.cta{padding:24px 20px}.cta a{width:100%;text-align:center}}
 </style></head>
 <body><main>
 <h1>AI sales tools I built for tech sales deals</h1>
-<p class="lead">Each one starts with a problem that costs sales teams time or deals. Open one and try it. No sign-up.</p>
+<p class="lead">Each one starts with a problem that costs sales teams time or deals. Open one and try it. No sign-up required.</p>
 <div class="by"><p><strong>Built by Hamad Ahmad</strong>Toronto. 5+ years in tech sales.</p>
 <nav aria-label="Contact"><a class="main" href="https://www.linkedin.com/in/hamadahmad447/">Message me on LinkedIn</a><a href="https://github.com/Hamad100">GitHub</a></nav></div>
+<ul class="res" aria-label="My sales results"><li><b>12</b>new customers in 2026</li><li><b>200%</b>of my new customer target</li><li><b>$3M+</b>in pipeline from outbound</li></ul>
 <ul class="grid">
 <li><a class="card" href="deal-planner.html"><img src="deal-planner-card.jpg" width="1120" height="630" alt=""><div><h2>Cloud Deal Planner</h2><p class="q">What happens when a rep walks into a first call without a plan?</p><p>Enter a company's situation and get questions to ask, likely objections, a simple business case and next steps.</p><p class="o"><b>What it could save</b>Prep time before each call, and deals that stall because nobody put a cost on the problem.</p><span class="go">Try the planner</span></div></a></li>
 <li><a class="card" href="deal-reviver.html"><img src="deal-reviver-card.jpg" width="1120" height="630" alt=""><div><h2>Closed-Lost Deal Reviver</h2><p class="q">How many lost deals were really just bad timing?</p><p>See which of 30 lost deals are worth another conversation, and why.</p><p class="o"><b>What it could save</b>Hours of digging through old CRM notes, and the cost of finding new leads when old ones could still buy.</p><span class="go">See the deals</span></div></a></li>
-<li><a class="card" href="lead-chat.html"><img src="lead-chat-card.jpg" width="1120" height="630" alt=""><div><h2>Lead Intake Chat</h2><p class="q">What does it cost when a good lead waits days for a call back?</p><p>A simple website chat that asks four quick questions and shows sales who to call first.</p><p class="o"><b>What it could save</b>Time spent on leads that were never going to buy, and good leads lost to a slow reply.</p><span class="go">Try the chat</span></div></a></li>
+<li><a class="card" href="lead-chat.html"><img src="lead-chat-card.jpg" width="1120" height="630" alt=""><div><h2>Lead Intake Chat</h2><p class="q">What does it cost when a good lead waits days for a call back?</p><p>A website chat asks four quick questions. The sales view fills in live and says who to call first.</p><p class="o"><b>What it could save</b>Time spent on leads that were never going to buy, and good leads lost to a slow reply.</p><span class="go">Try the chat</span></div></a></li>
 <li><a class="card" href="sample-account-plan.pdf"><img src="account-plan-card.jpg" width="1120" height="630" alt=""><div><h2>Sample Account Plan</h2><p class="q">What if everyone on the deal knew the next step?</p><p>A 3-page plan for a fictional company, from first call to signed deal.</p><p class="o"><b>What it could save</b>Repeat meetings to get everyone caught up, and late surprises that push back a close date.</p><span class="go">Open the PDF</span></div></a></li>
 </ul>
 <section class="cta"><div><h2>Want to get in touch?</h2><p>LinkedIn is the best way to reach me.</p></div><a href="https://www.linkedin.com/in/hamadahmad447/">Message me on LinkedIn</a></section>
-<footer>These are samples, not full products. All companies, people and numbers are made up. The demos run in your browser and don't send what you type anywhere.</footer>
+<footer>These are samples, not full products. I designed them and built them with AI. The companies, people and numbers inside the demos are made up. The sales results at the top are mine. The demos run in your browser and don't send what you type anywhere.</footer>
 </main></body></html>
